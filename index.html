@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELLNEX - TEAM JARVIS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1> WELLNEX ⚕️🏥</h1>
+        <p> - Next-Gen Health Care at your FingerTips 👨‍⚕</p>
+    </header>
+    
+    <main>
+        <h2>Search for a Symptom( Depression - Chatbot)</h2>
+        <form action="/" method="POST">
+    <div class="search-group">
+        <input type="text" id="query-input" name="query" placeholder="e.g., Fever, Cold, Depression and etc" required>
+        
+        <button type="button" id="mic-button" title="Speak your search query">🎤</button>
+
+        <button type="submit">Search</button>
+    </div>
+</form>
+        
+        {% if message %}
+        <p class="error-message">{{ message }}</p>
+        {% endif %}
+        
+        <p class="note"><strong>💡 Try searching:</strong> 'Fever' or 'Depression' to see the routing in action!</p>
+    </main>
+    
+    <footer>
+        <p>&copy; TEAM JARVIS </p>
+    </footer>
+<script>
+        const queryInput = document.getElementById('query-input');
+        const micButton = document.getElementById('mic-button');
+
+        // Check for browser support (primarily Chrome/Edge)
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.continuous = false; 
+            recognition.interimResults = false; 
+            recognition.lang = 'en-US'; 
+
+            micButton.addEventListener('click', () => {
+                recognition.start();
+            });
+
+            // State: Listening has started
+            recognition.onstart = function() {
+                micButton.style.backgroundColor = '#ff6347'; // Red color
+                micButton.textContent = '🔴';
+                queryInput.classList.add('listening');
+                queryInput.placeholder = 'Listening... Speak clearly now.';
+            };
+
+            // State: Listening has ended
+            recognition.onend = function() {
+                micButton.style.backgroundColor = ''; // Reset color
+                micButton.textContent = '🎤';
+                queryInput.classList.remove('listening');
+                queryInput.placeholder = 'e.g., Fever, Cold, Depression and etc';
+            };
+
+            // Result: Text has been transcribed
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                queryInput.value = transcript; // Put transcribed text into the input field
+            };
+
+            // Error Handling (e.g., microphone not found, permission denied)
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                alert('Speech error: ' + event.error + '. Check microphone permissions.');
+                recognition.onend(); // Reset UI on error
+            };
+
+        } else {
+            // Browser does not support voice input - hide the button
+            micButton.style.display = 'none';
+            console.warn('Web Speech API not supported in this browser.');
+        }
+    </script>
+</body>
+</html>

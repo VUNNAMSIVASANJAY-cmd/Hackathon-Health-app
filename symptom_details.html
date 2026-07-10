@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ info.title }} Details</title>
+    <style>
+        /* == Global Styles & Outer Background == */
+        body { 
+            font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            padding: 0; 
+            /* Richer Background: Soft Aqua Gradient */
+            background: linear-gradient(135deg, #e0f8f8 0%, #b2e6e6 100%); 
+            margin: 0; /* Remove default margin */
+            color: #333;
+        }
+
+        /* == Main Content Container == */
+        .details-container { 
+            max-width: 900px; /* Slightly wider */
+            margin: 40px auto; 
+            background: #ffffff; 
+            padding: 40px; 
+            border-radius: 15px; 
+            /* Stronger, more colorful shadow */
+            box-shadow: 0 10px 30px rgba(0, 50, 50, 0.15); 
+            border: 1px solid #02c39a; /* Teal border for definition */
+        }
+
+        /* == Typography and Separators == */
+        h1 { 
+            /* Main Teal/Aqua Color */
+            color: #00a896; 
+            border-bottom: 4px solid #02c39a; /* Thicker, brighter separator */
+            padding-bottom: 15px; 
+            margin-bottom: 25px; 
+            font-size: 2.2em;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 { 
+            /* Darker neutral color for section headers */
+            color: #264653; 
+            margin-top: 35px; 
+            border-left: 6px solid #02c39a; /* Bright teal accent bar */
+            padding-left: 15px; 
+            font-size: 1.6em;
+        }
+        
+        h3 { 
+            color: #4a6c7a; 
+            margin-top: 25px; 
+            border-bottom: 1px solid #ade8f4; /* Subtle separator */
+            padding-bottom: 8px; 
+            font-size: 1.2em;
+        }
+
+        /* Lists and Text */
+        ul { 
+            padding-left: 25px; 
+            list-style-type: '👉 '; /* Custom bullet point */
+        }
+        li { 
+            margin-bottom: 10px; 
+            padding-left: 5px;
+        }
+        strong { 
+            color: #0077b6; /* Stronger blue for emphasis */
+            font-weight: 700;
+        }
+
+        /* == Information Blocks == */
+        .specialist { 
+            /* Soft background to highlight important text */
+            background: #e6f7ff; 
+            border: 1px solid #b3e6ff;
+            color: #0077b6;
+            padding: 18px; 
+            border-radius: 10px; 
+            margin: 25px 0; 
+            font-size: 1.15em; 
+            font-style: italic;
+        }
+
+        .alert { 
+            /* High contrast warning block */
+            background: #ffeded; 
+            color: #d62828; 
+            border: 2px solid #ff0054; /* Bright red/pink outline */
+            padding: 20px; 
+            border-radius: 10px; 
+            margin-top: 25px; 
+            font-weight: bold; 
+            font-size: 1.1em;
+        }
+
+        /* == Medication Guide Specifics == */
+        .medication-group { 
+            margin-bottom: 20px; 
+            border-top: 2px dashed #02c39a; /* Dashed teal separator between groups */
+            padding-top: 15px; 
+            background: #f8ffff; /* Very light background for definition list */
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .medication-group dt { 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+            color: #00a896; /* Teal for medication title */
+            font-size: 1.05em;
+        }
+        .medication-group dd { 
+            margin-left: 15px; 
+            margin-bottom: 10px; 
+            color: #4a6c7a;
+        }
+        
+        /* Back Link */
+        a {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: #00a896;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="details-container">
+        <h1>{{ info.title }}</h1>
+        <p><strong>Definition:</strong> {{ info.definition }}</p>
+
+        <h2>Specialized Care</h2>
+        <div class="specialist">
+            <p>Consult a *{{ info.specialized_doctor }}* for diagnosis and ongoing management.</p>
+        </div>
+
+        <h2>Causes</h2>
+        <ul>
+            {% for cause in info.causes %}
+                <li>{{ cause }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Key Symptoms</h2>
+        <ul>
+            {% for symptom in info.symptoms %}
+                <li>{{ symptom }}</li>
+            {% endfor %}
+        </ul>
+        
+        <h2>Medication Guide</h2>
+
+        {% if info.general_medication is defined %}
+            <p><strong>Class:</strong> {{ info.general_medication.class | default('Symptom Relief') }}</p>
+            <p><strong>General Advice:</strong> {{ info.general_medication.advice | default('None provided.') | safe }}</p>
+            <h3>Age-Specific Recommendations</h3>
+            <dl>
+                {% for group, advice in info.general_medication.age_specific_advice.items() %}
+                    <div class="medication-group">
+                        <dt>{{ group.replace('_', ' ') | capitalize }} Treatment:</dt>
+                        <dd>{{ advice | safe }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+
+        {% elif info.medication_by_age is defined %}
+            <p><strong>Class:</strong> Symptom Relief</p>
+            <h3>Age-Specific Recommendations</h3>
+            <dl>
+                {% for group, advice in info.medication_by_age.items() %}
+                    <div class="medication-group">
+                        <dt>{{ group.replace('_', ' ') | capitalize }} Treatment:</dt>
+                        <dd>{{ advice | safe }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        {% else %}
+            <p>No specific medication information provided for this condition.</p>
+        {% endif %}
+        
+        {% if info.diet_and_food is defined %}
+            <h2>Diet and Food Guide</h2>
+            <p><strong>Primary Focus:</strong> {{ info.diet_and_food.focus | default('General Nutritional Support') }}</p>
+            <h3>Recommended Intake</h3>
+            <ul>
+                {% for item in info.diet_and_food.intake %}
+                    <li>{{ item | safe }}</li>
+                {% endfor %}
+            </ul>
+            <p><strong>Medication/Diet Interaction:</strong> {{ info.diet_and_food.medication_interaction | default('None specific.') | safe }}</p>
+        {% endif %}
+
+        {% if info.home_care is defined %}
+            <h2>Home Care & Management</h2>
+            <ul>
+                {% for item in info.home_care %}
+                    <li>{{ item | safe }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <h2>When to See a Doctor (Urgent)</h2>
+        <div class="alert">
+            {{ info.when_to_see_doctor }}
+        </div>
+
+        <p style="margin-top: 30px;"><a href="{{ url_for('index') }}">← Back to Home/Index</a></p>
+
+    </div>
+
+</body>
+</html>

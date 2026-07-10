@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------------- */
+/* --- WELLNEX AI Interface CSS (V7: Finalized) --- */
+/* High-Level AI/Next-Gen Health Care Theme */
+/* ------------------------------------------------------------------- */
+
+/* --- Color Palette --- */
+/* Primary Background: #121212 (Near Black) */
+/* Accent (Teal Glow): #00bcd4 (Cyan/Bright Teal) */
+/* Input Text: #1e1e1e (Very Dark Gray for contrast) */
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; 
+    color: #e0f2f1; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header (The Main AI Banner) --- */
+header {
+    background-color: #00796b; 
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 188, 212, 0.6); 
+    border-bottom: 3px solid #00bcd4; 
+}
+
+/* --- Main Content Area (AI Console) --- */
+main {
+    max-width: 950px; 
+    margin: 40px auto;
+    padding: 35px;
+    background-color: rgba(33, 33, 33, 0.9); 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 188, 212, 0.4); 
+    border: 1px solid rgba(0, 188, 212, 0.3); 
+    flex-grow: 1;
+}
+
+/* --- Search & Input Group --- */
+.search-group {
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    gap: 15px; 
+    margin-bottom: 30px;
+}
+
+/* 💡 Input Field Styling (Frosted Glass) */
+input[type="text"] {
+    flex-grow: 1;
+    padding: 14px 20px; 
+    
+    /* Frosted Glass Effect */
+    background-color: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(5px); 
+
+    color: #1e1e1e; /* **Typed Text (Very Dark Gray)** */
+    border: 1px solid rgba(0, 188, 212, 0.4); 
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1.05em;
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.1); 
+}
+
+/* 🌟 Placeholder Styling for the example text 🌟 */
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.7); /* **Example/Placeholder text is Light Gray for visibility** */
+    opacity: 1; 
+}
+
+input[type="text"]:focus {
+    border-color: #00bcd4; 
+    box-shadow: 0 0 15px rgba(0, 188, 212, 1); 
+    background-color: rgba(255, 255, 255, 0.15); 
+    outline: none;
+}
+
+
+/* Submit and Send Button */
+button[type="submit"], button {
+    padding: 12px 16px; 
+    background-color: #00bcd4;
+    color: #121212; 
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+button[type="submit"]:hover, button:hover {
+    background-color: #00796b; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 121, 107, 0.6);
+}
+
+/* --- Microphone Button --- */
+#mic-button {
+    padding: 10px 14px; 
+    font-size: 1.6em;
+    background-color: #37474f; 
+    color: #e0f2f1;
+    border: 1px solid #546e7a;
+    border-radius: 6px;
+}
+#mic-button:hover {
+    background-color: #00bcd4; 
+    color: #121212;
+}
+
+/* Visual cue when actively recording */
+.listening {
+    border: 2px solid #ff6347 !important; 
+    box-shadow: 0 0 15px rgba(255, 99, 71, 0.8) !important; 
+}
+
+/* --- Chat Window --- */
+#chat-window {
+    height: 450px; 
+    overflow-y: scroll;
+    padding: 20px;
+    background-color: #1e1e1e;
+    border: 1px solid #37474f;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Scrollbar styling (for Chrome/Edge) */
+#chat-window::-webkit-scrollbar {
+    width: 8px;
+}
+#chat-window::-webkit-scrollbar-thumb {
+    background-color: #00796b;
+    border-radius: 10px;
+}
+#chat-window::-webkit-scrollbar-track {
+    background: #212121;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 20px; 
+    margin: 7px 0;
+    max-width: 75%; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.bot {
+    align-self: flex-start;
+    background-color: #37474f; 
+    color: #e0f2f1;
+    border-top-left-radius: 5px; 
+}
+
+.user {
+    align-self: flex-end;
+    background-color: #26a69a; 
+    color: white;
+    border-top-right-radius: 5px; 
+}
+
+.input-area {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+/* Ensure chat input uses the new styling */
+.input-area input[type="text"] {
+    margin: 0; 
+}
+
+/* --- Disclaimer and Notes --- */
+.disclaimer, .note {
+    font-size: 0.9em;
+    color: #78909c; 
+    margin-top: 20px;
+    border-top: 1px dashed #37474f; 
+    padding-top: 12px;
+    text-align: center;
+}
+.disclaimer strong, .note strong {
+    color: #00bcd4; 
+}
+
+.error-message {
+    color: #ff6347; 
+    background-color: rgba(255, 99, 71, 0.15); 
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-weight: bold;
+    border: 1px solid #ff6347;
+}
+
+.advice-box {
+    border: 2px solid #00bcd4; 
+    padding: 20px;
+    background-color: rgba(0, 188, 212, 0.15); 
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #e0f2f1;
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.4); 
+}
